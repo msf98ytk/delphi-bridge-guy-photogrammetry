@@ -1,0 +1,12 @@
+tag,source_frame,selected_copy,upright_copy,why_valuable
+P1,03-05s/0033_t04.0700.png,P1_0033_t04.0700.png,,"both full-body, first upright view; man unoccluded behind girl; tie gaps visible between them"
+P2,03-05s/0041_t04.3367.png,P2_0041_t04.3367.png,,both full-body; girl sharp; man head-to-feet clear; best 4s-window measurement frame
+G1,08-09s/0001_t08.0067.png,G1_0001_t08.0067.png,,"girl alone, upright, sharp, full-body - scale reference (162.6 cm) at mid distance"
+G2,08-09s/0013_t08.4067.png,G2_0013_t08.4067.png,,"girl alone, closer - scale reference point 2"
+G3,08-09s/0019_t08.6067.png,G3_0019_t08.6067.png,,"girl alone, closest upright pre-pan - scale reference point 3"
+G4,03-05s/0057_t04.8700.png,G4_0057_t04.8700.png,,girl close+sharp; man legs/lower jacket visible beside her (partial occlusion)
+G5,03-05s/0060_t04.9700.png,G5_0060_t04.9700.png,,girl closest in 3-5s window - scale reference point 4
+M1,10-13s/0025_t10.8083.png,M1_0025_t10.8083.png,M1_0025_t10.8083_upright.png,man full-body at farther position - depth series start (rotated phone)
+P3,10-13s/0043_t11.4083.png,P3_0043_t11.4083.png,P3_0043_t11.4083_upright.png,"BEST: both full-body, laterally separated, zero occlusion; ties+horizon clear"
+P4,10-13s/0061_t12.0083.png,P4_0061_t12.0083.png,P4_0061_t12.0083_upright.png,"both full-body; man mid-stride, hands forward - gait + measurement"
+M2,10-13s/0073_t12.4083.png,M2_0073_t12.4083.png,M2_0073_t12.4083_upright.png,"man alone, closest clean full-body view - clothing/build/gait detail"

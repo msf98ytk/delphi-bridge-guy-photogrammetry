@@ -1,0 +1,9 @@
+/frames/
+/67d1fb2d47a8a.MOV
+/*.mp4
+/analysis/.last_hash
+/analysis/.prev_measurements.json
+__pycache__/
+*.pyc
+/analysis/annotated/
+/analysis/zooms/

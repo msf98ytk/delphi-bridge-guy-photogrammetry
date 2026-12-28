@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reproduce — Delphi Bridge Guy Photogrammetry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav>
+<a class="brand" href="index.html">DELPHI BRIDGE GUY / PHOTOGRAMMETRY</a>
+<a href="index.html">Overview &amp; Verdict</a>
+<a href="methodology.html">Methodology</a>
+<a href="evidence.html">Evidence Gallery</a>
+<a href="findings.html">Findings &amp; Limits</a>
+<a class="on" href="reproducibility.html">Reproduce</a>
+</nav></header>
+<main>
+<h1>Reproduce the analysis</h1>
+<p class="mut">Single source of truth: <code>analysis/measurements.json</code>. One command regenerates every annotation, the findings table, and the change log.</p>
+
+<h2>Dependencies</h2>
+<pre>python3 + numpy, scipy, pillow
+ffmpeg / ffprobe (frame extraction, decode verification)
+optional: exiftool (metadata)</pre>
+
+<h2>1. Obtain the source video</h2>
+<p class="small">The raw extraction is a public court exhibit released by the defense (Mar 12 2025). Verify before use:</p>
+<pre>size    84,537,232 bytes
+sha256  497154784f0f34f3274e7d88fa61bd34e8e3abfe5d41a7ce39557c582faeb811
+ffprobe: H.264 High@L4.0 1920x1080 29.97fps ~15.5Mbps; AAC mono 44.1kHz;
+         ftyp "qt  "; creation 2017-02-13T19:13:52Z; iPhone 6s / iOS 10.2
+ffmpeg -v error -i 67d1fb2d47a8a.MOV -f null -   # must report zero errors</pre>
+<p class="small">The MOV and extracted frame PNGs are intentionally NOT in this repository (size). Regenerate frames:</p>
+<pre>mkdir -p frames/03-05s frames/08-09s frames/10-13s
+ffmpeg -i 67d1fb2d47a8a.MOV -vf "select='between(t,3,5)',showinfo" \
+       -fps_mode passthrough -an frames/03-05s/%04d.png
+# repeat for between(t,8,9) and between(t,10,13); rename by pts_time per index.csv</pre>
+
+<h2>2. Run the pipeline</h2>
+<pre>cd analysis
+python3 analyze.py
+# regenerates: annotated/*.png (thin lines + side elevations + depth ladders),
+#              FINDINGS.md, CHANGELOG.md (hash of json+script triggers entries)</pre>
+<p class="small">Edit any crown/feet pick, the calibration, or the anchor in <code>measurements.json</code>, re-run, and every output updates. The change log records exactly which fields changed.</p>
+
+<h2>3. Helper scripts (verification zooms &amp; checks)</h2>
+<table>
+<tr><th>script</th><th>purpose</th></tr>
+<tr><td><code>girlheads.py / headzoom*.py / p4fix.py / f112fix.py / f122fix.py / reeval.py</code></td><td>gridded 4&ndash;12&times; endpoint zooms</td></tr>
+<tr><td><code>curv.py</code></td><td>rail straightness / vanishing-point fit</td></tr>
+<tr><td><code>tiefit.py / tiecount_fit.py / strips.py</code></td><td>tie-ruler attempts (documented failures)</td></tr>
+<tr><td><code>calib.py / solve3.py / plat_solve.py</code></td><td>optics calibration, anchored solves, height law</td></tr>
+<tr><td><code>annotate.py</code></td><td>legacy manual annotator (superseded by analyze.py)</td></tr>
+</table>
+
+<h2>4. Repository manifest</h2>
+<pre>docs/                     this site (GitHub Pages, /docs)
+docs/assets/              14 selected-frame JPEGs + original .mov (only published media)
+PROVENANCE.md  acquisition chain + hashes
+analysis/
+  measurements.json       single source of truth (picks, calibration, anchor)
+  analyze.py              master pipeline (bundle + annotations + findings + changelog)
+  FINDINGS.md             auto-generated tables
+  ANALYSIS.md             narrative passes 1-14
+  CALIBRATION.md          optics + cross-checks
+  CHANGELOG.md            hash-triggered change log
+  SELECTED_FRAMES.md      frame-selection rationale
+  *.py                    helpers (above)
+  zooms/                  verification zooms (local only, not published)
+  annotated/              full-res overlays (local only, regenerable)</pre>
+
+<h2>5. Change log (abridged)</h2>
+<pre>pass 4   crowns re-picked at 8x (P3/P4); cross-frame consistency restored
+pass 7   hair-inclusive convention; P2 crown fixed (was torso)
+pass 8   naming ABIGAIL / BRIDGE GUY; distances on all frames
+pass 9   master pipeline + global multi-frame bundle (H shared, rms 0.00)
+pass 10  P1 excluded (poor quality)
+pass 11  F112 crown fixed; F116 removed
+pass 12  F122 endpoints re-picked at 8x
+pass 13  full endpoint re-evaluation, all selected frames
+pass 14  P4 crown re-pick at 12x (1185,343)
+removals satellite material + claims withdrawn; personal paths scrubbed</pre>
+
+<h2>Full analysis record (served with the site)</h2>
+<ul class="small">
+<li><a href="../analysis/ANALYSIS.md">ANALYSIS.md</a> &mdash; narrative passes 1&ndash;14, including every failed approach</li>
+<li><a href="../analysis/FINDINGS.md">FINDINGS.md</a> &mdash; auto-generated per-frame tables</li>
+<li><a href="../analysis/CALIBRATION.md">CALIBRATION.md</a> &mdash; optics + cross-checks</li>
+<li><a href="../analysis/CHANGELOG.md">CHANGELOG.md</a> &mdash; hash-triggered change log</li>
+<li><a href="../analysis/measurements.json">measurements.json</a> &mdash; single source of truth (all picks, calibration, anchor)</li>
+<li><a href="../analysis/analyze.py">analyze.py</a> &mdash; master pipeline</li>
+<li><a href="../PROVENANCE.md">PROVENANCE.md</a> &mdash; acquisition chain + hashes</li>
+</ul>
+<h2>License</h2>
+<p class="small">Analysis text and overlays: CC BY 4.0. Underlying video: public court exhibit released by the defense; no claim of ownership is made. Scripts: MIT.</p>
+</main>
+<footer>Reproducibility is the point: every number on this site is regenerable from one JSON file.</footer>
+</body>
+</html>

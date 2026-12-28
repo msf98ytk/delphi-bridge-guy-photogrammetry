@@ -1,0 +1,394 @@
+{
+  "calibration": {
+    "f_px": 1619.8,
+    "Hg_m": 1.6256,
+    "convention": "hair-inclusive (top of hair incl. bun); vertex variant ~ -0.05 m",
+    "camera": "iPhone 6s rear iSight, 1080p30, f=4.15mm, sensor width 4.919mm",
+    "anchor": {
+      "Z_man_m": 20.0,
+      "range_m": [
+        19.0,
+        21.0
+      ],
+      "status": "CONDITIONAL - depth anchor open (platform spacing unverified)",
+      "rejected": [
+        {
+          "Z_m": 28.5,
+          "basis": "blog 'platforms every 100 ft' + camera-at-end",
+          "result_m": 2.57,
+          "reason": "non-human"
+        }
+      ]
+    },
+    "deck_width_check_m": 1.656
+  },
+  "frames": [
+    {
+      "id": "P2",
+      "t": 4.337,
+      "src": "frames/03-05s/0041_t04.3367.png",
+      "upright": false,
+      "abigail": {
+        "crown": [
+          630,
+          46
+        ],
+        "feet": [
+          650,
+          372
+        ],
+        "quality": "fine"
+      },
+      "bridge_guy": {
+        "crown": [
+          691,
+          139
+        ],
+        "feet": [
+          688,
+          270
+        ],
+        "quality": "fine"
+      }
+    },
+    {
+      "id": "F106",
+      "t": 10.608,
+      "src": "frames/10-13s/0019_t10.6083.png",
+      "upright": true,
+      "abigail": {
+        "crown": [
+          670,
+          28
+        ],
+        "feet": [
+          640,
+          412
+        ],
+        "quality": "coarse-crown-cut"
+      },
+      "bridge_guy": {
+        "crown": [
+          773,
+          179
+        ],
+        "feet": [
+          762,
+          327
+        ],
+        "quality": "fine"
+      }
+    },
+    {
+      "id": "M1",
+      "t": 10.808,
+      "src": "frames/10-13s/0025_t10.8083.png",
+      "upright": true,
+      "abigail": {
+        "crown": [
+          800,
+          264
+        ],
+        "feet": [
+          780,
+          650
+        ],
+        "quality": "fine"
+      },
+      "bridge_guy": {
+        "crown": [
+          918,
+          406
+        ],
+        "feet": [
+          912,
+          548
+        ],
+        "quality": "fine"
+      }
+    },
+    {
+      "id": "F110",
+      "t": 11.008,
+      "src": "frames/10-13s/0031_t11.0083.png",
+      "upright": true,
+      "abigail": {
+        "crown": [
+          800,
+          394
+        ],
+        "feet": [
+          740,
+          785
+        ],
+        "quality": "fine"
+      },
+      "bridge_guy": {
+        "crown": [
+          951,
+          549
+        ],
+        "feet": [
+          942,
+          688
+        ],
+        "quality": "fine"
+      }
+    },
+    {
+      "id": "F112",
+      "t": 11.208,
+      "src": "frames/10-13s/0037_t11.2083.png",
+      "upright": true,
+      "abigail": {
+        "crown": [
+          640,
+          324
+        ],
+        "feet": [
+          580,
+          732
+        ],
+        "quality": "fine"
+      },
+      "bridge_guy": {
+        "crown": [
+          777,
+          477
+        ],
+        "feet": [
+          780,
+          623
+        ],
+        "quality": "fine"
+      }
+    },
+    {
+      "id": "P3",
+      "t": 11.408,
+      "src": "frames/10-13s/0043_t11.4083.png",
+      "upright": true,
+      "abigail": {
+        "crown": [
+          465,
+          206
+        ],
+        "feet": [
+          460,
+          608
+        ],
+        "quality": "fine"
+      },
+      "bridge_guy": {
+        "crown": [
+          632,
+          338
+        ],
+        "feet": [
+          625,
+          484
+        ],
+        "quality": "fine"
+      },
+      "rails": {
+        "left": [
+          -0.5927173,
+          798.02
+        ],
+        "right": [
+          -4.3301223,
+          3769.754
+        ]
+      }
+    },
+    {
+      "id": "P4",
+      "t": 12.008,
+      "src": "frames/10-13s/0061_t12.0083.png",
+      "upright": true,
+      "abigail": {
+        "crown": [
+          1015,
+          178
+        ],
+        "feet": [
+          1005,
+          597
+        ],
+        "quality": "fine"
+      },
+      "bridge_guy": {
+        "crown": [
+          1185,
+          343
+        ],
+        "feet": [
+          1160,
+          485
+        ],
+        "quality": "fine"
+      },
+      "rails": {
+        "left": [
+          -0.431,
+          928.0
+        ],
+        "right": [
+          -2.367,
+          3485.0
+        ]
+      }
+    },
+    {
+      "id": "F122",
+      "t": 12.208,
+      "src": "frames/10-13s/0067_t12.2083.png",
+      "upright": true,
+      "abigail": {
+        "crown": [
+          935,
+          303
+        ],
+        "feet": [
+          885,
+          682
+        ],
+        "quality": "fine"
+      },
+      "bridge_guy": {
+        "crown": [
+          1078,
+          429
+        ],
+        "feet": [
+          1065,
+          580
+        ],
+        "quality": "fine"
+      }
+    },
+    {
+      "id": "M2",
+      "t": 12.408,
+      "src": "frames/10-13s/0073_t12.4083.png",
+      "upright": true,
+      "abigail": null,
+      "bridge_guy": {
+        "crown": [
+          891,
+          483
+        ],
+        "feet": [
+          870,
+          628
+        ],
+        "quality": "fine"
+      },
+      "note": "Abigail out of frame; pose varied"
+    },
+    {
+      "id": "G1",
+      "t": 8.007,
+      "src": "frames/08-09s/0001_t08.0067.png",
+      "upright": false,
+      "abigail": {
+        "crown": [
+          720,
+          314
+        ],
+        "feet": [
+          740,
+          672
+        ],
+        "quality": "fine"
+      },
+      "bridge_guy": null
+    },
+    {
+      "id": "G2",
+      "t": 8.407,
+      "src": "frames/08-09s/0013_t08.4067.png",
+      "upright": false,
+      "abigail": {
+        "crown": [
+          840,
+          264
+        ],
+        "feet": [
+          860,
+          652
+        ],
+        "quality": "fine"
+      },
+      "bridge_guy": null
+    },
+    {
+      "id": "G3",
+      "t": 8.607,
+      "src": "frames/08-09s/0019_t08.6067.png",
+      "upright": false,
+      "abigail": {
+        "crown": [
+          400,
+          6
+        ],
+        "feet": [
+          460,
+          412
+        ],
+        "quality": "fine"
+      },
+      "bridge_guy": null
+    },
+    {
+      "id": "G4",
+      "t": 4.87,
+      "src": "frames/03-05s/0057_t04.8700.png",
+      "upright": false,
+      "abigail": {
+        "crown": [
+          895,
+          134
+        ],
+        "feet": [
+          880,
+          465
+        ],
+        "quality": "fine"
+      },
+      "bridge_guy": {
+        "crown": null,
+        "feet": [
+          970,
+          362
+        ],
+        "quality": "legs-only"
+      }
+    },
+    {
+      "id": "G5",
+      "t": 4.97,
+      "src": "frames/03-05s/0060_t04.9700.png",
+      "upright": false,
+      "abigail": {
+        "crown": [
+          945,
+          174
+        ],
+        "feet": [
+          940,
+          492
+        ],
+        "quality": "fine"
+      },
+      "bridge_guy": {
+        "crown": null,
+        "feet": [
+          970,
+          362
+        ],
+        "quality": "legs-only"
+      }
+    }
+  ]
+}

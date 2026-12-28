@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Delphi Bridge Video — Bridge Guy Photogrammetry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav>
+<a class="brand" href="index.html">DELPHI BRIDGE GUY / PHOTOGRAMMETRY</a>
+<a class="on" href="index.html">Overview &amp; Verdict</a>
+<a href="methodology.html">Methodology</a>
+<a href="evidence.html">Evidence Gallery</a>
+<a href="findings.html">Findings &amp; Limits</a>
+<a href="reproducibility.html">Reproduce</a>
+</nav></header>
+<main>
+<h1>The Delphi Bridge Video: Photogrammetry of the &ldquo;Bridge Guy&rdquo; Figure</h1>
+<p class="mut">Monon High Bridge, Delphi, Indiana &middot; Feb 13 2017 &middot; 43-second iPhone 6s extraction (Libby German) &middot; multi-frame stature photogrammetry of a public court exhibit</p>
+
+<div class="card verdict">
+<h3 style="margin-top:0">Verdict (conditional)</h3>
+<p><b>Bridge Guy&rsquo;s stature is consistent with &asymp;1.79 m (5&prime;11&Prime;), &plusmn;0.15 m (&asymp;5&prime;6&Prime;&ndash;6&prime;2&Prime;)</b>, conditional on a camera&ndash;subject distance of &asymp;20 m (65&prime;07&Prime;) at t=11.408 s. A single shared height fits all eight both-subject frames simultaneously (bundle residual 0.00 px). A skull-vertex (bun-excluded) convention gives &asymp;1.75 m (5&prime;9&Prime;).</p>
+<p><b>No unconditional metric height is supportable from this footage alone.</b> The depth anchor is open; the estimate is explicitly conditional. Clothing, gait, build and occlusion-timeline findings are robust and do not depend on the anchor.</p>
+<p class="small mut">Rejected alternative: a &ldquo;platforms every 100 ft&rdquo; anchor implies 2.57 m (8&prime;05&Prime;) &mdash; non-human &mdash; and is rejected on that ground alone.</p>
+</div>
+
+<div class="grid g3">
+<div class="card kpi"><div class="v">1.791 m</div><div class="l">shared bundle height (5&prime;11&Prime;)</div></div>
+<div class="card kpi"><div class="v">0.00 px</div><div class="l">bundle residual, 8 frames</div></div>
+<div class="card kpi"><div class="v">1619.8 px</div><div class="l">focal length (6s rear, 1080p)</div></div>
+<div class="card kpi"><div class="v">84,537,232 B</div><div class="l">raw extraction size</div></div>
+<div class="card kpi"><div class="v">14</div><div class="l">annotated frames</div></div>
+<div class="card kpi"><div class="v">5&prime;04&Prime;</div><div class="l">Abigail reference height</div></div>
+</div>
+
+<h2>What we investigated</h2>
+<ul>
+<li><b>Provenance &amp; authenticity</b> of the 43-second &ldquo;Bridge Guy&rdquo; clip: traced from the iPhone extraction through the defense release to a Wayback capture; verified container, codecs, Apple metadata and a clean full-file decode; matched byte-size to the publisher&rsquo;s upload.</li>
+<li><b>Camera identification</b>: rear iSight (not front), 1080p30, fixed focal length &rarr; a usable pixel scale.</li>
+<li><b>Frame selection</b> across the 3&ndash;5 s, 8&ndash;9 s and 10&ndash;13 s windows; isolated every frame where both Abigail and Bridge Guy are measurable.</li>
+<li><b>Endpoint metrology</b>: foot-contact &rarr; crown lines, re-picked at 4&ndash;12&times; magnification on gridded zooms; hair-inclusive crown convention; contact-sole foot convention.</li>
+<li><b>Calibration &amp; multi-frame bundle</b>: Abigail (5&prime;04&Prime;) as in-scene scale; a global bundle solving one shared height for Bridge Guy plus per-frame camera pose and depth.</li>
+<li><b>Anchor attempts and failures</b>: horizon/vanishing-point single-plane solve, focal-length scan, tie-spacing and tie-count rulers, and a satellite/OSM platform-spacing attempt &mdash; each documented, each rejected or removed for cause.</li>
+</ul>
+
+<h2>Reasoning in one paragraph</h2>
+<p>A pixel span only becomes a height once depth is known. We fixed the pixel scale from the iPhone 6s rear optics and used Abigail&rsquo;s known height as an in-scene ruler. Because Bridge Guy is the same person in every frame, his height must be shared; letting each frame&rsquo;s camera pose and depth float while pinning one anchor depth yields a single height that reproduces every frame&rsquo;s pixels exactly (rms 0.00). The remaining uncertainty is dominated by the anchor depth, not by the pixels &mdash; hence a conditional &plusmn;0.15 m band rather than a false-precision point estimate.</p>
+
+<h2>Case context (reported)</h2>
+<p class="small">Abby Williams (13) and Libby German (14) were murdered Feb 13&ndash;14 2017 near the Monon High Bridge, Delphi, Indiana. The video was recorded on Libby&rsquo;s iPhone 6s and extracted by ISP Sgt. Brian Bunner on Feb 15 2017. Richard Allen was convicted in Nov 2024 and sentenced to 130 years; the defense released the full raw clip Mar 12 2025. On Dec 18 2026 the Indiana Court of Appeals reportedly reversed the convictions (2&ndash;1) and remanded for a new trial. This site is an independent technical analysis of a public exhibit, not a legal determination; Allen is presumed innocent in any retrial.</p>
+
+<div class="card warn">
+<h3 style="margin-top:0">Read this before quoting a number</h3>
+<p class="small">Any &ldquo;Bridge Guy height&rdquo; circulating online that comes from a naive pixel ratio on this footage is unsupported: the man is farther from camera than the girl, so raw ratios underestimate or overestimate depending on the assumed depth. Our figure is conditional and bounded; the qualitative identification findings are the robust part.</p>
+</div>
+
+<h2>Navigate</h2>
+<div class="grid g2">
+<div class="card"><h3 style="margin-top:0"><a href="evidence.html#source-video">Source video</a></h3><p class="small">The original 43-second extraction, hosted untouched at original quality, with its hash.</p></div>
+<div class="card"><h3 style="margin-top:0"><a href="methodology.html">Methodology</a></h3><p class="small">Provenance chain, hashes, camera optics, conventions, the bundle math, and every failed approach with its cause.</p></div>
+<div class="card"><h3 style="margin-top:0"><a href="evidence.html">Evidence gallery</a></h3><p class="small">All 14 annotated frames with thin foot&rarr;crown lines, side-elevation distance guides, and the magnified endpoint zooms.</p></div>
+<div class="card"><h3 style="margin-top:0"><a href="findings.html">Findings &amp; limits</a></h3><p class="small">Per-frame tables, clothing/gait/build intel, occlusion timeline, approach curve, and what we did NOT establish.</p></div>
+<div class="card"><h3 style="margin-top:0"><a href="reproducibility.html">Reproduce</a></h3><p class="small">Scripts, single-source-of-truth measurements, commands, dependencies, and the change log.</p></div>
+</div>
+</main>
+<footer>Independent forensic re-analysis of a public court exhibit. Analysis text CC BY 4.0; underlying video is a public record released by the defense. No personal data of private individuals is published.</footer>
+</body>
+</html>

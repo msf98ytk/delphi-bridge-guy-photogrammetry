@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology — Delphi Bridge Guy Photogrammetry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav>
+<a class="brand" href="index.html">DELPHI BRIDGE GUY / PHOTOGRAMMETRY</a>
+<a href="index.html">Overview &amp; Verdict</a>
+<a class="on" href="methodology.html">Methodology</a>
+<a href="evidence.html">Evidence Gallery</a>
+<a href="findings.html">Findings &amp; Limits</a>
+<a href="reproducibility.html">Reproduce</a>
+</nav></header>
+<main>
+<h1>Methodology</h1>
+<p class="mut">Every step, every assumption, and every failure &mdash; in order.</p>
+
+<h2>1. Provenance &amp; authenticity</h2>
+<table>
+<tr><th>Stage</th><th>Detail</th></tr>
+<tr><td>Recorded</td><td>Feb 13 2017, ~14:13 EST, on Libby German&rsquo;s iPhone 6s (last video on the phone)</td></tr>
+<tr><td>Extracted</td><td>Feb 15 2017, ISP Sgt. Brian Bunner (DHS/Indiana State Police)</td></tr>
+<tr><td>Released</td><td>Mar 12 2025 by the defense via rickallenjustice.com (&ldquo;Justice for Rick Allen&rdquo;)</td></tr>
+<tr><td>Hosted</td><td>Google Cloud Storage object <code>67d1fb2d47a8a.MOV</code> (signed URL expired; bucket now private)</td></tr>
+<tr><td>Archived</td><td>Wayback Machine capture 2025-03-13 00:09:16 UTC, HTTP 200, full 84,537,232 bytes</td></tr>
+<tr><td>Acquired</td><td>Downloaded from the Wayback capture via parallel HTTP range requests; reassembled; size-exact</td></tr>
+<tr><td>Cross-check</td><td>Substack upload behind the Based-in-Lafayette article reports <code>primary_file_size = 84,537,232</code> &mdash; identical</td></tr>
+</table>
+<pre>SHA-256  497154784f0f34f3274e7d88fa61bd34e8e3abfe5d41a7ce39557c582faeb811
+size     84,537,232 bytes
+container Apple QuickTime (ftyp "qt  "), moov at end (no fast-start)
+video    H.264 High@L4.0, 1920x1080, 29.97 fps, ~15.5 Mbps, -90 deg rotation (portrait)
+audio    AAC-LC mono 44.1 kHz ~88 kbps
+metadata Apple iPhone 6s / iOS 10.2 / Core Media handlers; creation 2017-02-13T19:13:52Z
+decode   full-file ffmpeg decode: zero errors</pre>
+<p class="small">No third-party editor markers, no re-encode: this is the raw extraction, not a stabilized or enhanced cut. The embedded GPS tag is present but was <b>not</b> used for positioning (see failures).</p>
+
+<h2>2. Camera identification &amp; optics</h2>
+<p>The file is native 1920&times;1080 @ 29.97 fps. The iPhone 6s <b>front</b> camera caps at 720p; only the <b>rear iSight</b> records 1080p30. Hence rear camera, and a usable fixed focal length:</p>
+<pre>f = 4.15 mm ; sensor active width = 4032 px * 1.22 um = 4.9190 mm
+f_px = 4.15 * 1920 / 4.9190 = 1619.8 px
+portrait FOV: 61.3 deg (1920 px axis) x 36.9 deg (1080 px axis)
+no OIS on 6s; fixed focus => all blur is MOTION blur, not defocus
+scale law: metres-per-pixel at depth Z = Z / 1619.8</pre>
+
+<h2>3. Frame selection &amp; conventions</h2>
+<ul>
+<li>Extracted every frame (lossless PNG) in 3&ndash;5 s, 8&ndash;9 s, 10&ndash;13 s; later added 0&ndash;3 s (no people) and the both-subject frames at 10.6/10.8/11.0/11.2/12.2 s.</li>
+<li><b>Both-subject set (8):</b> P2, F106, M1, F110, F112, P3, P4, F122. Excluded: P1 (motion blur at camera tilt-up, coarse picks), F116 (Abigail sleeve-occluded), M2 (Abigail out of frame).</li>
+<li><b>Crown convention:</b> top of hair including bun (hair-inclusive). Vertex variant &asymp; &minus;0.05 m.</li>
+<li><b>Foot convention:</b> the contact sole (the lower of the two soles mid-stride), not the lifted foot, not shadow.</li>
+<li><b>Endpoint discipline:</b> all crowns/feet re-picked at 4&ndash;12&times; on gridded zooms (kept locally, not published). Early 3&times; reads drifted feet right/down and crowns onto foreheads; that error pattern is documented and corrected.</li>
+</ul>
+
+<h2>4. The bundle math</h2>
+<p>Pinhole ground-plane model per frame, camera height <code>hc</code>, pitch <code>th</code>:</p>
+<pre>y_feet  = cy + f * tan( atan(hc / Z)      - th )
+y_crown = cy + f * tan( atan((hc-H) / Z)  - th )</pre>
+<p>Abigail&rsquo;s H is known (1.6256 m). Bridge Guy&rsquo;s H is <b>shared across all frames</b> (same person). Per-frame <code>hc, th, Z_girl, Z_BG</code> float; one anchor pins <code>Z_BG(P3)=20 m</code>. Least-squares over all both-subject frames yields one H that reproduces every frame&rsquo;s four pixel observations. Result: <b>H=1.791 m, rms 0.00 px</b>. Height law: <code>H &asymp; 0.0901 * Z_BG</code>.</p>
+<p>f-independent internal check: deck width = width_px &times; H_girl / h_girl = 409.6 &times; 1.6256 / 402 = <b>1.656 m</b> (f cancels) &mdash; consistent across frames.</p>
+
+<h2>5. Attempts that failed (and why)</h2>
+<table>
+<tr><th>Approach</th><th>Outcome</th><th>Cause</th></tr>
+<tr><td>Horizon / vanishing-point single-plane solve</td><td><span class="tag no">rejected</span></td><td>adult height impossible on the extrapolated deck plane; rail-VP extrapolation biased</td></tr>
+<tr><td>Focal-length scan 1400&ndash;3000 px</td><td><span class="tag no">no rescue</span></td><td>inconsistency is not a lens-crop issue</td></tr>
+<tr><td>Tie-spacing ruler</td><td><span class="tag no">rejected</span></td><td>spacing at man&rsquo;s depth projects &lt;3 px and blurs out</td></tr>
+<tr><td>Tie-count ruler (21 rows counted)</td><td><span class="tag no">rejected</span></td><td>observed spacing growth ~3&times; vs pinhole ~15&times;; rms 145 px; texture not a metric ruler (blur/grass/missing ties)</td></tr>
+<tr><td>Satellite / OSM platform spacing</td><td><span class="tag no">removed</span></td><td>platforms not resolvable; mis-centering; OSM label on wrong structure; contributed nothing; deleted per directive</td></tr>
+<tr><td>&ldquo;Platforms every 100 ft&rdquo; anchor (Z=28.5 m)</td><td><span class="tag no">rejected</span></td><td>implies 2.57 m (8&prime;05&Prime;) &mdash; non-human; blog lore, unverified</td></tr>
+</table>
+
+<h2>6. Uncertainty budget</h2>
+<table>
+<tr><th>Source</th><th>Contribution</th></tr>
+<tr><td>Anchor depth Z_BG &plusmn;1 m</td><td>&plusmn;0.09 m</td></tr>
+<tr><td>Pixel span &plusmn;4 px</td><td>&plusmn;0.05 m</td></tr>
+<tr><td>Crown/foot semantics (beanie vs hair, stride)</td><td>&plusmn;0.03&ndash;0.05 m</td></tr>
+<tr><td><b>Combined (stated)</b></td><td><b>&plusmn;0.15 m</b></td></tr>
+</table>
+<p class="small">The anchor dominates. Closing it requires survey/restoration drawings (true platform spacing + deck profile) or the stabilized trial Exhibit 246 for sub-pixel contacts &mdash; neither is public at time of writing.</p>
+</main>
+<footer>Methodology reflects analysis passes 1&ndash;14; see CHANGELOG in the repository.</footer>
+</body>
+</html>
